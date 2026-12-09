@@ -1,0 +1,14 @@
+{{ domain_name }} {
+    root * /usr/share/caddy
+    file_server
+
+    tls internal
+
+    header X-Lab "Ansible-Caddy"
+
+    log {
+        output file {{ log.file }}
+        format json
+        level {{ log.level }}
+    }
+}

@@ -1,0 +1,30 @@
+---
+- name: File operations
+  hosts: my_servers
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Create test file
+      copy:
+        content: "test_file_content\n"
+        dest: ~/test.txt
+
+    - name: Read file content
+      command: cat ~/test.txt
+      register: file_content
+      changed_when: false
+
+    - name: Show file content
+      debug:
+        msg: "{{ file_content.stdout }}"
+
+    - name: Change file content
+      copy:
+        content: "new_file_content\n"
+        dest: ~/test.txt
+
+    - name: Delete test file
+      file:
+        path: ~/test.txt
+        state: absent
